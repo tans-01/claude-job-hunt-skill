@@ -9,6 +9,8 @@
 
 A [Claude Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that turns Claude into a job-hunting assistant. It tracks your applications, reviews job postings, plans your search and improves your resume. It also keeps notes, so it remembers your search from one chat to the next.
 
+![Job Hunt Assistant](banner.png)
+
 ## What it does
 
 | Mode | Ask something like | What you get |
