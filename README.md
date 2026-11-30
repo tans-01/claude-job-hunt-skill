@@ -1,11 +1,11 @@
 # Job Hunt Assistant: a Claude Skill
 
-![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757?logo=anthropic&logoColor=white)
-![License: MIT](https://img.shields.io/github/license/tans-01/claude-job-hunt-skill)
-![Last commit](https://img.shields.io/github/last-commit/tans-01/claude-job-hunt-skill)
-![Stars](https://img.shields.io/github/stars/tans-01/claude-job-hunt-skill?style=social)
-
-A [Claude Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that turns Claude into a job-hunting assistant. It tracks your applications, reviews job postings, plans your search and improves your resume. It also keeps notes, so it remembers your search from one chat to the next.
+![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-black?style=for-the-badge&logo=anthropic&logoColor=white)
+![Claude.ai](https://img.shields.io/badge/Claude.ai-Supported-D97757?style=for-the-badge)
+![License](https://img.shields.io/github/license/tans-01/claude-job-hunt-skill?style=for-the-badge)
+![Last commit](https://img.shields.io/github/last-commit/tans-01/claude-job-hunt-skill?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/tans-01/claude-job-hunt-skill?style=for-the-badge&logo=github)
 
 ## What it does
 
