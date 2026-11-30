@@ -6,6 +6,7 @@
 ![License](https://img.shields.io/github/license/tans-01/claude-job-hunt-skill?style=for-the-badge)
 ![Last commit](https://img.shields.io/github/last-commit/tans-01/claude-job-hunt-skill?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/tans-01/claude-job-hunt-skill?style=for-the-badge&logo=github)
+A [Claude Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that turns Claude into a job-hunting assistant. It tracks your applications, reviews job postings, plans your search and improves your resume. It also keeps notes, so it remembers your search from one chat to the next.
 
 ## What it does
 
