@@ -6,10 +6,15 @@
 ![License](https://img.shields.io/github/license/tans-01/claude-job-hunt-skill?style=for-the-badge)
 ![Last commit](https://img.shields.io/github/last-commit/tans-01/claude-job-hunt-skill?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/tans-01/claude-job-hunt-skill?style=for-the-badge&logo=github)
+![Tests](https://github.com/tans-01/claude-job-hunt-skill/actions/workflows/tests.yml/badge.svg)
 
 A [Claude Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that turns Claude into a job-hunting assistant. It tracks your applications, reviews job postings, plans your search and improves your resume. It also keeps notes, so it remembers your search from one chat to the next.
 
 ![Job Hunt Assistant](banner.png)
+
+https://github.com/user-attachments/assets/71248f0d-0e0e-4ebd-9be2-7ba5d31558f1
+
+*Animated demo with made-up applications. The script output is real, shortened to fit.*
 
 ## What it does
 
@@ -60,7 +65,7 @@ Language models are good at reading a messy email and deciding "this is a reject
 | What the new status should be | Only valid statuses and dates are saved |
 | What to do about a low reply rate | Reply rates and overdue follow-ups are calculated, not estimated |
 
-The script needs Python 3.9+ and nothing else. Claude runs it for you, but it also works by itself:
+The script needs Python 3.11+ and nothing else. Claude runs it for you, but it also works by itself:
 
 ```bash
 python3 job-hunt-assistant/scripts/tracker.py --file my-job-hunt/tracker.csv stats
@@ -128,7 +133,7 @@ To force it, mention it directly: *"Use the job-hunt-assistant skill to review t
 ## Repository layout
 
 ```
-job-hunt-assistant/
+claude-job-hunt-skill/
 ├── README.md
 ├── LICENSE
 ├── tests/                       ← pytest tests for the tracker script
