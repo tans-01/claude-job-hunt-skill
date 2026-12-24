@@ -1,6 +1,6 @@
 ---
 name: job-hunt-assistant
-description: Use for job hunting: tracking applications and email replies, reviewing a job posting, planning a job search, or improving a resume or cover letter.
+description: "Use for job hunting: tracking applications and email replies, reviewing a job posting, planning a job search, or improving a resume or cover letter."
 ---
 
 # Job Hunt Assistant
@@ -42,6 +42,10 @@ Files made here are lost when the chat ends, so don't rely on them.
 Do the task, then give the user the updated file contents at the end of the reply and tell them to keep it and paste it back next time.
 
 Don't make the user choose. Pick the option yourself and say which one in one short line, e.g. "Saving to my-job-hunt/ in your project folder."
+
+## Tracker script
+
+When the tracker is a real `tracker.csv` and you can run Python 3, use `scripts/tracker.py` (in this skill's folder) to add and update applications, list follow-ups and get statistics. Don't edit the CSV or count rows by hand. Commands are in `modes/tracking.md`. If the tracker is a Sheet or Python isn't available, do the same steps yourself.
 
 ## Step 2: First-time setup
 

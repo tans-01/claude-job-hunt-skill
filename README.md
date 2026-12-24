@@ -51,6 +51,23 @@ Claude checks this by itself. You don't have to choose.
 
 **Why the difference?** On the website, files Claude makes in a chat are deleted when that chat ends, so the skill saves to a Sheet and a doc in your account instead. In Claude Code and the desktop app, Claude can write real files to your computer, so it uses a normal folder.
 
+### 4. Exact work is done by code, judgement by Claude
+Language models are good at reading a messy email and deciding "this is a rejection from Canva". They are less reliable at counting 90 rows or doing date arithmetic. So the skill splits the work:
+
+| Claude decides | `scripts/tracker.py` guarantees |
+|---|---|
+| Which application an email is about | Unique ids and no accidental duplicates |
+| What the new status should be | Only valid statuses and dates are saved |
+| What to do about a low reply rate | Reply rates and overdue follow-ups are calculated, not estimated |
+
+The script needs Python 3.9+ and nothing else. Claude runs it for you, but it also works by itself:
+
+```bash
+python3 job-hunt-assistant/scripts/tracker.py --file my-job-hunt/tracker.csv stats
+```
+
+It returns JSON that Claude can read, and error messages that say how to fix the problem so Claude can correct itself. It's used when your tracker is a CSV file; with a Claude Sheet, Claude updates the Sheet directly.
+
 ## Installation
 
 ### Claude website / desktop / phone app
@@ -114,6 +131,7 @@ To force it, mention it directly: *"Use the job-hunt-assistant skill to review t
 job-hunt-assistant/
 ├── README.md
 ├── LICENSE
+├── tests/                       ← pytest tests for the tracker script
 └── job-hunt-assistant/          ← the skill (this is the folder you install)
     ├── SKILL.md                 ← main file: sets up workspace, picks the mode
     ├── modes/
@@ -121,6 +139,8 @@ job-hunt-assistant/
     │   ├── job-description.md   ← 2. reading a job posting
     │   ├── hunt-plan.md         ← 3. job hunt plans
     │   └── resume.md            ← 4. resume + cover letters
+    ├── scripts/
+    │   └── tracker.py           ← adds, updates, follow-ups and stats
     └── templates/               ← starter files copied into your workspace
         ├── tracker.csv
         ├── job-notes.md
@@ -131,8 +151,15 @@ job-hunt-assistant/
 ## Customising
 
 - **Change how a mode works:** edit its file in `modes/` (e.g. cover letter length in `modes/resume.md`).
-- **Change tracker columns:** edit `templates/tracker.csv` and the column list in `modes/tracking.md`.
+- **Change tracker columns:** add extra columns to `templates/tracker.csv` and to the list in `modes/tracking.md`. Keep the original columns, because the script needs them.
 - **Change your own rules:** you don't need to edit the skill. Tell Claude (e.g. "never use em dashes") and it saves the rule to your `resume-notes.md`.
+
+## Running the tests
+
+```bash
+pip install pytest
+pytest
+```
 
 ## Contributing
 

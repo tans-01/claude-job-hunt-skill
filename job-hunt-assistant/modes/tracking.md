@@ -8,6 +8,23 @@ Columns: #, Company, Role, Date applied, Status, Next step, Follow-up date, Resu
 
 Statuses: Applied → Assessment → Interview → Offer / Rejected / No reply.
 
+## Tracker script
+
+For a `tracker.csv` file, run these from the folder that contains `my-job-hunt/`, using the full path to this skill's `scripts/tracker.py`:
+
+```bash
+python3 scripts/tracker.py add "Canva" "Graduate Engineer" --via "Company site" --location Sydney --resume v3 --cover-letter Y
+python3 scripts/tracker.py update 12 --status Interview --next-step "Phone screen Tuesday"
+python3 scripts/tracker.py followups
+python3 scripts/tracker.py stats
+```
+
+- Tracker somewhere else: put `--file PATH` before the command.
+- Applied on an earlier day: `add ... --applied YYYY-MM-DD`.
+- After the user follows up: `update ID --follow-up YYYY-MM-DD` with the next date.
+- Results are JSON. On an error, read the message, fix the input and retry. Use `--allow-duplicate` only if the user confirms it's a separate application.
+- If `followups` lists `unreadable_dates`, ask the user what those dates are. Don't guess day/month order.
+
 ## Steps
 
 1. If an email connector (e.g. Gmail) is connected, search for application confirmations, assessments, interview invites and rejections since the last check. If none is connected, suggest connecting one.
@@ -19,7 +36,7 @@ Statuses: Applied → Assessment → Interview → Offer / Rejected / No reply.
 
 ## Adding a new application
 
-When the user says they applied somewhere, add a row straight away with today's date, status "Applied", the resume version used, and a follow-up date.
+When the user says they applied somewhere, add a row straight away with today's date, status "Applied", the resume version used, and a follow-up date. The script's `add` command sets the id, dates and status for you.
 
 ## Rules
 

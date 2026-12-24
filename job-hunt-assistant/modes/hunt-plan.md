@@ -10,7 +10,7 @@
 
 ## Weekly review
 
-- Response rate by role type and by channel (company site vs job boards).
+- Response rate by role type and by channel (company site vs job boards). For a `tracker.csv`, get totals and channel rates from `scripts/tracker.py stats`.
 - What's getting replies and what isn't. Shift effort towards what works.
 - Follow-ups that are due or overdue (from the tracker).
 
